@@ -1,0 +1,45 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-inter bg-bg text-text-dark antialiased;
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .gradient-text {
+    @apply bg-accent-gradient bg-clip-text text-transparent;
+  }
+  
+  .glass-nav {
+    @apply backdrop-blur-md bg-white/70 rounded-b-radius-sm sticky top-0 z-50;
+  }
+  
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-2 hover:shadow-lg;
+  }
+  
+  .section-title {
+    @apply text-3xl md:text-4xl font-bold text-primary relative inline-block mb-8;
+  }
+  
+  .section-title::after {
+    content: '';
+    @apply absolute -bottom-3 left-0 w-20 h-1 bg-accent-gradient rounded-full;
+  }
+  
+  .skill-tag {
+    @apply bg-gray-100 text-text-dark px-5 py-2 rounded-full text-sm font-medium 
+           transition-colors duration-200 hover:bg-accent hover:text-white;
+  }
+  
+  .contact-item-glass {
+    @apply flex items-center gap-4 bg-white/10 backdrop-blur-sm px-6 py-3 rounded-full 
+           border border-white/20 transition-all duration-200 hover:bg-white/20;
+  }
+}
